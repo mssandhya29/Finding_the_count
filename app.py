@@ -45,7 +45,7 @@ def index():
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
-MODEL = "claude-opus-4-1-20250805"
+MODEL = "claude-opus-4-5"
 MAX_IMAGE_DIMENSION = 1568  # Resize large images to stay within API limits
 
 
@@ -130,7 +130,14 @@ def count_objects_with_claude(
     raw = "".join(
         block.text for block in message.content if block.type == "text"
     )
-    raw = raw.strip().lstrip("```json").lstrip("```").rstrip("```").strip()
+    raw = raw.strip()
+if raw.startswith("```json"):
+    raw = raw[7:]
+elif raw.startswith("```"):
+    raw = raw[3:]
+if raw.endswith("```"):
+    raw = raw[:-3]
+raw = raw.strip()
     return json.loads(raw)
 
 
@@ -180,7 +187,7 @@ def count():
     except anthropic.APIError as e:
         return jsonify({"error": f"Anthropic API error: {e}"}), 502
     except Exception as e:
-        return jsonify({"error": str(e)+"HELLO"}), 500
+        return jsonify({"error": str(e)}), 500
 
 
 # ---------------------------------------------------------------------------
