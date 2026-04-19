@@ -197,7 +197,7 @@ def count():
 if __name__ == "__main__":
     if not ANTHROPIC_API_KEY:
         print("⚠️  WARNING: ANTHROPIC_API_KEY is not set.")
-        print("   Export it: export ANTHROPIC_API_KEY=sk-ant-...")
+        print("   Export it: export ANTHROPIC_API_KEY=sk-ant-...,")
 
     print(f"✅  Starting Object Counter server on http://localhost:5000")
     print("ANTHROPIC_API_KEY loaded:", bool(os.environ.get("ANTHROPIC_API_KEY")))
